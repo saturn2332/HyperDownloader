@@ -1,0 +1,641 @@
+{
+  "resource_response": {
+    "status": "success",
+    "code": 0,
+    "message": "ok",
+    "endpoint_name": "v3_get_pin",
+    "data": {
+      "node_id": "UGluOjc3MTU5MzM0ODcwMTkzODM3Nw==",
+      "category": "",
+      "carousel_data": null,
+      "native_creator": {
+        "node_id": "VXNlcjo3NzE1OTM0ODYwNjY2NjcwMjc=",
+        "explicitly_followed_by_me": false,
+        "ads_only_profile_site": null,
+        "first_name": "snom",
+        "image_small_url": "https://i.pinimg.com/30x30_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "followed_by_me": false,
+        "is_default_image": false,
+        "blocked_by_me": false,
+        "verified_identity": {},
+        "type": "user",
+        "id": "771593486066667027",
+        "follower_count": 11710,
+        "image_medium_url": "https://i.pinimg.com/75x75_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "is_ads_only_profile": false,
+        "domain_url": null,
+        "username": "kmonu2338",
+        "is_verified_merchant": false,
+        "full_name": "snom",
+        "indexed": true,
+        "domain_verified": false
+      },
+      "third_party_pin_owner": null,
+      "collection_pin": null,
+      "seo_url": "/pin/771593348701938377/",
+      "is_promoted": false,
+      "seo_title": "Спокойный стиль | Цифровые обои, Город будущего, Японская эстетика",
+      "origin_pinner": null,
+      "via_pinner": null,
+      "privacy": "public",
+      "created_at": "Wed, 11 Feb 2026 01:23:26 +0000",
+      "id": "771593348701938377",
+      "type": "pin",
+      "auto_alt_text": "a woman sitting on top of a tall building looking at the city lights in the distance",
+      "can_delete_did_it_and_comments": false,
+      "aggregated_pin_data": {
+        "node_id": "QWdncmVnYXRlZFBpbkRhdGE6MzIzMjY2Nzc0NzI1NjQ0NDE2MA==",
+        "is_shop_the_look": false,
+        "aggregated_stats": {
+          "saves": 1714,
+          "done": 0
+        },
+        "comment_count": 11,
+        "did_it_data": {
+          "responses_count": 0,
+          "recommend_scores": [
+            {
+              "score": 1,
+              "count": 0
+            },
+            {
+              "score": 0.5,
+              "count": 0
+            },
+            {
+              "score": 0,
+              "count": 0
+            }
+          ],
+          "recommended_count": 0,
+          "rating": -1,
+          "videos_count": 0,
+          "images_count": 0,
+          "tags": [],
+          "details_count": 0,
+          "user_count": 0,
+          "type": "aggregateddiditdata"
+        },
+        "id": "3232667747256444160"
+      },
+      "is_hidden": false,
+      "affiliate_disclosure": null,
+      "closeup_user_note": " ",
+      "closeup_unified_description": " ",
+      "is_native": true,
+      "should_open_in_stream": true,
+      "is_whitelisted_for_tried_it": true,
+      "reaction_counts": {
+        "1": 490
+      },
+      "link_domain": null,
+      "grid_title": "",
+      "is_eligible_for_aggregated_comments": true,
+      "product_metadata": null,
+      "media_attribution": null,
+      "videos": null,
+      "is_playable": false,
+      "share_count": 733,
+      "section": null,
+      "formatted_description": {},
+      "is_eligible_for_pdp": false,
+      "content_sensitivity": {},
+      "description_links": [],
+      "pinned_to_board": null,
+      "closeup_description": null,
+      "is_v1_idea_pin": false,
+      "embed": null,
+      "is_repin": false,
+      "access": [],
+      "story_pin_data": {
+        "node_id": "U3RvcnlQaW5EYXRhOjMyMzI2Njc3Mzc5OTQ1MzUzNjA=",
+        "has_affiliate_products": false,
+        "page_count": 1,
+        "metadata": {
+          "compatible_version": "0.9.0",
+          "is_editable": false,
+          "canvas_aspect_ratio": 0.5625,
+          "is_promotable": true,
+          "version": "0.9.0",
+          "showreel_data": null,
+          "root_user_id": "771593486066667027",
+          "root_pin_id": "771593348701938377",
+          "is_compatible": false,
+          "diy_data": null,
+          "pin_title": null,
+          "recipe_data": null,
+          "template_type": null,
+          "pin_image_signature": "25d5f18001c16bcab11a6d5de9365718",
+          "basics": null
+        },
+        "type": "storypindata",
+        "mentioned_users": [],
+        "last_edited": null,
+        "pages": [
+          {
+            "video_signature": "cc8fa18b177d80bff3ed0a049841dedf",
+            "type": "storypinpage",
+            "image": {
+              "images": {
+                "originals": {
+                  "url": "https://i.pinimg.com/originals/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 1200,
+                  "height": 2133
+                },
+                "750x": {
+                  "url": "https://i.pinimg.com/736x/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 736,
+                  "height": 1308
+                },
+                "736x": {
+                  "url": "https://i.pinimg.com/736x/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 736,
+                  "height": 1308
+                },
+                "236x": {
+                  "url": "https://i.pinimg.com/236x/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 236,
+                  "height": 419
+                }
+              },
+              "dominant_color": "#314d66"
+            },
+            "style": {
+              "media_fit": null,
+              "background_color": "#0A0A0C"
+            },
+            "music_attributions": [],
+            "blocks": [
+              {
+                "video_signature": "cc8fa18b177d80bff3ed0a049841dedf",
+                "block_type": 3,
+                "block_style": {
+                  "width": 100,
+                  "y_coord": 0,
+                  "corner_radius": 0,
+                  "rotation": 0,
+                  "height": 100,
+                  "x_coord": 0
+                },
+                "video": {
+                  "video_list": {
+                    "V_HLSV3_MOBILE": {
+                      "width": 1440,
+                      "height": 2560,
+                      "duration": 15050,
+                      "url": "https://v1.pinimg.com/videos/iht/hls/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.m3u8",
+                      "thumbnail": "https://i.pinimg.com/videos/thumbnails/originals/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.0000000.jpg",
+                      "captions_urls": {
+                        "en-us": "https://v1.pinimg.com/videos/captions/en-us/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.vtt"
+                      },
+                      "best_captions_url": null,
+                      "block_id": "5479434257384415785",
+                      "bitrates": null
+                    }
+                  },
+                  "id": "5479434257384415785",
+                  "bitrates": null
+                },
+                "type": "story_pin_video_block"
+              }
+            ],
+            "image_signature": "3fbc9b719f76227c2240ba585d391802",
+            "video": {
+              "video_list": {
+                "V_HLSV3_MOBILE": {
+                  "width": 1440,
+                  "height": 2560,
+                  "duration": 15050,
+                  "url": "https://v1.pinimg.com/videos/iht/hls/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.m3u8",
+                  "thumbnail": "https://i.pinimg.com/videos/thumbnails/originals/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.0000000.jpg",
+                  "captions_urls": {
+                    "en-us": "https://v1.pinimg.com/videos/captions/en-us/cc/8f/a1/cc8fa18b177d80bff3ed0a049841dedf.vtt"
+                  },
+                  "best_captions_url": null,
+                  "block_id": "5479434257384415785",
+                  "bitrates": null
+                }
+              },
+              "id": "5479434257384415785",
+              "bitrates": null
+            },
+            "layout": 0,
+            "should_mute": false,
+            "image_signature_adjusted": "3fbc9b719f76227c2240ba585d391802",
+            "id": "3576138921",
+            "image_adjusted": {
+              "images": {
+                "originals": {
+                  "url": "https://i.pinimg.com/originals/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 1200,
+                  "height": 2133
+                },
+                "750x": {
+                  "url": "https://i.pinimg.com/736x/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 736,
+                  "height": 1308
+                },
+                "736x": {
+                  "url": "https://i.pinimg.com/736x/3f/bc/9b/3fbc9b719f76227c2240ba585d391802.jpg",
+                  "width": 736,
+                  "height": 1308
+                }
+              },
+              "dominant_color": "#314d66"
+            }
+          }
+        ],
+        "has_product_pins": false,
+        "is_deleted": false,
+        "id": "3232667737994535360"
+      },
+      "tracked_link": null,
+      "image_signature": "25d5f18001c16bcab11a6d5de9365718",
+      "description": " ",
+      "shopping_rec_disabled": false,
+      "comment_count": 0,
+      "link_utm_applicable_and_replaced": 0,
+      "is_eligible_for_brand_catalog": false,
+      "shopping_flags": [],
+      "price_value": 0,
+      "translations": null,
+      "creator_class_instance": null,
+      "music_attributions": [],
+      "domain": "Uploaded by user",
+      "board": {
+        "node_id": "Qm9hcmQ6NzcxNTkzNDE3MzQ4NjE5NjMz",
+        "collaborated_by_me": false,
+        "url": "/kmonu2338/cyber/",
+        "image_thumbnail_url": "https://i.pinimg.com/upload/771593417348619633_board_thumbnail_2026-03-27-03-07-17_11170_60.jpg",
+        "is_collaborative": true,
+        "type": "board",
+        "description": "",
+        "access": [],
+        "owner": {
+          "node_id": "VXNlcjo3NzE1OTM0ODYwNjY2NjcwMjc=",
+          "explicitly_followed_by_me": false,
+          "ads_only_profile_site": null,
+          "first_name": "snom",
+          "image_small_url": "https://i.pinimg.com/30x30_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+          "followed_by_me": false,
+          "is_default_image": false,
+          "blocked_by_me": false,
+          "verified_identity": {},
+          "type": "user",
+          "id": "771593486066667027",
+          "follower_count": 11710,
+          "image_medium_url": "https://i.pinimg.com/75x75_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+          "is_ads_only_profile": false,
+          "domain_url": null,
+          "username": "kmonu2338",
+          "is_verified_merchant": false,
+          "full_name": "snom",
+          "indexed": true,
+          "domain_verified": false
+        },
+        "followed_by_me": false,
+        "privacy": "public",
+        "pin_thumbnail_urls": [
+          "https://i.pinimg.com/150x150/5a/79/88/5a7988967752aeaa177274b2c065c656.jpg",
+          "https://i.pinimg.com/150x150/6b/97/2f/6b972fea3f51e8fd296d64ff0978f11c.jpg",
+          "https://i.pinimg.com/150x150/9f/8b/4b/9f8b4b43e6c6317a17575753847e90ba.jpg",
+          "https://i.pinimg.com/150x150/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        ],
+        "category": null,
+        "layout": "default",
+        "map_id": "pinterest.ijz1714i",
+        "image_cover_url": "https://i.pinimg.com/200x150/0d/78/c8/0d78c8e86e5e0e650ae885e5673b9aaa.jpg",
+        "name": "cyber",
+        "id": "771593417348619633"
+      },
+      "seo_description": "11 февр. 2026 г. — | Девушки, Фотосьемки, Аниме",
+      "is_stale_product": false,
+      "mobile_link": null,
+      "story_pin_data_id": "3232667737994535360",
+      "product_pin_data": null,
+      "seo_noindex_reason": null,
+      "is_quick_promotable_by_pinner": false,
+      "tracking_params": "CwABAAAAEDczMTkyMzcyMzk0MTc5NzgLAAcAAAAPdW5rbm93bi91bmtub3duAA",
+      "promoter": null,
+      "price_currency": "USD",
+      "utm_link": null,
+      "repin_count": 1365,
+      "hashtags": [],
+      "creator_class": null,
+      "closeup_attribution": {
+        "node_id": "VXNlcjo3NzE1OTM0ODYwNjY2NjcwMjc=",
+        "explicitly_followed_by_me": false,
+        "ads_only_profile_site": null,
+        "first_name": "snom",
+        "image_small_url": "https://i.pinimg.com/30x30_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "followed_by_me": false,
+        "is_default_image": false,
+        "blocked_by_me": false,
+        "verified_identity": {},
+        "type": "user",
+        "id": "771593486066667027",
+        "follower_count": 11710,
+        "image_medium_url": "https://i.pinimg.com/75x75_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "is_ads_only_profile": false,
+        "domain_url": null,
+        "username": "kmonu2338",
+        "is_verified_merchant": false,
+        "full_name": "snom",
+        "indexed": true,
+        "domain_verified": false
+      },
+      "should_redirect_id_only_url_to_text_url": false,
+      "is_quick_promotable": false,
+      "images": {
+        "60x60": {
+          "width": 60,
+          "height": 60,
+          "url": "https://i.pinimg.com/60x60/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "136x136": {
+          "width": 136,
+          "height": 136,
+          "url": "https://i.pinimg.com/136x136/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "236x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "474x": {
+          "width": 474,
+          "height": 842,
+          "url": "https://i.pinimg.com/474x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "564x": {
+          "width": 564,
+          "height": 1002,
+          "url": "https://i.pinimg.com/564x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "600x315": {
+          "width": 600,
+          "height": 315,
+          "url": "https://i.pinimg.com/600x315/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        },
+        "orig": {
+          "width": 1200,
+          "height": 2133,
+          "url": "https://i.pinimg.com/originals/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg"
+        }
+      },
+      "closeup_unified_attribution": {
+        "node_id": "VXNlcjo3NzE1OTM0ODYwNjY2NjcwMjc=",
+        "explicitly_followed_by_me": false,
+        "ads_only_profile_site": null,
+        "first_name": "snom",
+        "image_small_url": "https://i.pinimg.com/30x30_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "followed_by_me": false,
+        "is_default_image": false,
+        "blocked_by_me": false,
+        "verified_identity": {},
+        "type": "user",
+        "id": "771593486066667027",
+        "follower_count": 11710,
+        "image_medium_url": "https://i.pinimg.com/75x75_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "is_ads_only_profile": false,
+        "domain_url": null,
+        "username": "kmonu2338",
+        "is_verified_merchant": false,
+        "full_name": "snom",
+        "indexed": true,
+        "domain_verified": false
+      },
+      "pin_additional_note": null,
+      "method": "photos",
+      "rich_metadata": null,
+      "is_go_linkless": false,
+      "description_html": " ",
+      "did_it_disabled": false,
+      "sponsorship": null,
+      "affiliate_link": null,
+      "should_mute": false,
+      "promoted_is_removable": false,
+      "pinner": {
+        "node_id": "VXNlcjo3NzE1OTM0ODYwNjY2NjcwMjc=",
+        "explicitly_followed_by_me": false,
+        "ads_only_profile_site": null,
+        "first_name": "snom",
+        "image_small_url": "https://i.pinimg.com/30x30_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "followed_by_me": false,
+        "is_default_image": false,
+        "blocked_by_me": false,
+        "verified_identity": {},
+        "type": "user",
+        "id": "771593486066667027",
+        "follower_count": 11710,
+        "image_medium_url": "https://i.pinimg.com/75x75_RS/a7/1f/60/a71f607b09419924624637ad637aa7c4.jpg",
+        "is_ads_only_profile": false,
+        "domain_url": null,
+        "username": "kmonu2338",
+        "is_verified_merchant": false,
+        "full_name": "snom",
+        "indexed": true,
+        "domain_verified": false
+      },
+      "comments_disabled": false,
+      "is_video": false,
+      "alt_text": null,
+      "link_id": null,
+      "buyable_product_availability": null,
+      "digital_media_source_type": 16,
+      "is_promotable": true,
+      "link": null,
+      "image_medium_url": "https://i.pinimg.com/236x/25/d5/f1/25d5f18001c16bcab11a6d5de9365718.jpg",
+      "seo_alt_text": "a woman sitting on top of a tall building looking at the city lights in the distance",
+      "pin_join": {
+        "shopping_klp_urls": null,
+        "canonical_pin": null,
+        "seo_canonical_domain": "www.pinterest.com",
+        "annotations_with_links": {
+          "Sci Fi Wallpaper": {
+            "url": "/ideas/sci-fi-wallpaper/959920267744/",
+            "name": "Sci Fi Wallpaper"
+          },
+          "Funny Facebook Status": {
+            "url": "/ideas/funny-facebook-status/928387722465/",
+            "name": "Funny Facebook Status"
+          },
+          "Cyberpunk Girl": {
+            "url": "/ideas/cyberpunk-girl/945391781048/",
+            "name": "Cyberpunk Girl"
+          },
+          "Desktop Wallpaper Art": {
+            "url": "/ideas/desktop-wallpaper-art/924307451447/",
+            "name": "Desktop Wallpaper Art"
+          },
+          "Wallpaper Animes": {
+            "url": "/ideas/wallpaper-animes/902326847379/",
+            "name": "Wallpaper Animes"
+          },
+          "Dreamy Artwork": {
+            "url": "/ideas/dreamy-artwork/950891258477/",
+            "name": "Dreamy Artwork"
+          },
+          "Paris Pictures": {
+            "url": "/ideas/paris-pictures/910225974360/",
+            "name": "Paris Pictures"
+          },
+          "Cyberpunk City": {
+            "url": "/ideas/cyberpunk-city/940615574247/",
+            "name": "Cyberpunk City"
+          },
+          "Futuristic Art": {
+            "url": "/ideas/futuristic-art/961659057914/",
+            "name": "Futuristic Art"
+          }
+        },
+        "seo_breadcrumbs": [
+          {
+            "name": "Art",
+            "url": ""
+          }
+        ],
+        "seo_canonical_url": null,
+        "visual_annotation": [
+          "Sci Fi Wallpaper",
+          "Funny Facebook Status",
+          "Cyberpunk Girl",
+          "Desktop Wallpaper Art",
+          "Wallpaper Animes",
+          "Dreamy Artwork",
+          "Paris Pictures",
+          "Cyberpunk City",
+          "Futuristic Art"
+        ]
+      },
+      "attribution": null,
+      "title": "",
+      "related_article": {},
+      "dominant_color": "#314d66",
+      "is_oos_product": false
+    },
+    "x_pinterest_sli_endpoint_name": "v3_get_pin",
+    "http_status": 200
+  },
+  "client_context": {
+    "analysis_ua": {
+      "app_type": 5,
+      "app_version": "",
+      "browser_name": "Chrome",
+      "browser_version": "120.0.0",
+      "device_type": null,
+      "device": "Other",
+      "os_name": "Windows 10",
+      "os_version": "10"
+    },
+    "app_type_detailed": 5,
+    "app_version": "1df0da9",
+    "autologin": null,
+    "batch_exp": true,
+    "browser_locale": "en-US",
+    "browser_name": "Chrome",
+    "browser_type": 1,
+    "browser_version": "120.0.0",
+    "country": "US",
+    "country_from_hostname": "US",
+    "country_from_ip": "US",
+    "csp_nonce": "5c633811a2dbd54fc8b07e0ecbe95dd5",
+    "current_url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22field_set_key%22%3A%22unauth_react_main_pin%22%2C%22id%22%3A%22771593348701938377%22%7D%7D",
+    "debug": false,
+    "deep_link": "",
+    "enabled_advertiser_countries": [
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "DE",
+      "DK",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "IE",
+      "IT",
+      "JP",
+      "LU",
+      "MX",
+      "NL",
+      "NO",
+      "NZ",
+      "PT",
+      "SE",
+      "US"
+    ],
+    "facebook_token": null,
+    "full_path": "/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22field_set_key%22%3A%22unauth_react_main_pin%22%2C%22id%22%3A%22771593348701938377%22%7D%7D",
+    "http_referrer": "",
+    "impersonator_user_id": null,
+    "invite_code": "",
+    "invite_sender_id": "",
+    "is_authenticated": false,
+    "is_bot": "false",
+    "is_perf_metrics_bot": false,
+    "is_vpn": false,
+    "has_geo_is_anon": false,
+    "has_dcip": false,
+    "is_unauth_botspam_asn": false,
+    "is_full_page": true,
+    "is_mobile_agent": false,
+    "is_sterling_on_steroids": false,
+    "is_tablet_agent": false,
+    "language": "en",
+    "locale": "en-US",
+    "origin": "https://www.pinterest.com",
+    "path": "/resource/PinResource/get/",
+    "placed_experiences": null,
+    "referrer": null,
+    "region_from_ip": "TN",
+    "request_host": "www.pinterest.com",
+    "request_identifier": "7319237239417978",
+    "social_bot": "",
+    "stage": "prod",
+    "sterling_on_steroids_ldap": null,
+    "sterling_on_steroids_user_type": null,
+    "theme": "light",
+    "gestalt_theme": "calico",
+    "unauth_id": "4933bdd79b474892b340a917298e60c5",
+    "seo_debug": false,
+    "user_agent_can_use_native_app": false,
+    "user_agent_platform": "other",
+    "user_agent_platform_version": null,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "user": {
+      "unauth_id": "4933bdd79b474892b340a917298e60c5",
+      "ip_country": "US",
+      "ip_region": "TN"
+    },
+    "utm_campaign": null,
+    "visible_url": "/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22field_set_key%22%3A%22unauth_react_main_pin%22%2C%22id%22%3A%22771593348701938377%22%7D%7D"
+  },
+  "resource": {
+    "name": "PinResource",
+    "options": {
+      "bookmarks": [
+        "-end-"
+      ],
+      "field_set_key": "unauth_react_main_pin",
+      "id": "771593348701938377"
+    }
+  },
+  "request_identifier": "7319237239417978"
+}
