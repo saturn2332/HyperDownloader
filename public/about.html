@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About, Privacy & Disclaimer - Hyper Downloader</title>
+    <meta name="description" content="What Hyper Downloader does, what data it does and does not keep, and how it relates to Pinterest. No accounts, no cookies, no tracking scripts.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <header>
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-bolt logo-icon"></i>
+                <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="legal-hero">
+            <h1 class="legal-title">About &amp; Privacy</h1>
+            <p class="legal-lead">What this tool does, what it deliberately doesn't do, and exactly what happens to the links you paste into it.</p>
+        </section>
+
+        <nav class="legal-nav glass" aria-label="On this page">
+            <a href="#about">About</a>
+            <a href="#how">How it works</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#contact">Contact</a>
+            <a href="#disclaimer">Disclaimer</a>
+        </nav>
+
+        <section class="legal-section glass" id="about">
+            <h2>About Hyper Downloader</h2>
+            <p>Hyper Downloader is a free, single-purpose web tool that takes a public Pinterest video link and gives you back the original MP4 file. That's the whole product. There is no app to install, no account to create, and no paid tier.</p>
+            <p>It exists because saving a Pinterest video for offline viewing is more awkward than it should be. Pinterest doesn't offer a download button, and most tools that fill that gap bury the file behind interstitial ads, re-encode it into something worse than the original, or stamp a watermark onto it. This one hands over Pinterest's own file, unmodified.</p>
+            <p>It's a small project, maintained in spare time. It depends on how Pinterest structures its own pages, which means it can and occasionally does break without warning when Pinterest changes something. If it stops working, that's usually why.</p>
+        </section>
+
+        <section class="legal-section glass" id="how">
+            <h2>How it works</h2>
+            <p>Understanding the mechanics makes the privacy section below easier to trust, so here it is in plain terms:</p>
+            <ol class="legal-list">
+                <li>You paste a Pinterest pin link. Short <code>pin.it</code> links are followed to their full destination first.</li>
+                <li>The server asks Pinterest for that pin's public metadata and reads the list of video files Pinterest published for it.</li>
+                <li>Those direct file links are sent back to your browser and shown as download buttons, one per available resolution.</li>
+                <li>When you click one, the file is streamed through this site to your browser. That step exists only because browsers refuse to download cross-origin files directly.</li>
+            </ol>
+            <p>Nothing is converted at any point. The file you receive is byte-for-byte the file Pinterest is hosting, which is why there's no quality loss and no watermark.</p>
+        </section>
+
+        <section class="legal-section glass" id="privacy">
+            <h2>Privacy</h2>
+            <p>Rather than claim to collect nothing, here is a specific account of what does and does not happen. Everything below is verifiable in this site's behaviour.</p>
+
+            <h3>What this site does not do</h3>
+            <ul class="legal-list">
+                <li><strong>No accounts.</strong> There's nothing to sign up for, so there's no name, email, or password on file.</li>
+                <li><strong>No cookies and no browser storage.</strong> The site sets no cookies and writes nothing to <code>localStorage</code> or <code>sessionStorage</code>.</li>
+                <li><strong>No analytics or tracking scripts.</strong> There is no Google Analytics, no advertising pixel, and no third-party tracker of any kind.</li>
+                <li><strong>No stored media.</strong> Downloads are streamed straight through and never written to disk. No copy of any video is kept.</li>
+                <li><strong>No download history.</strong> Because nothing identifies you, there's no per-visitor record to build.</li>
+            </ul>
+
+            <h3>What is recorded</h3>
+            <ul class="legal-list">
+                <li><strong>Submitted pin links appear in server logs.</strong> Each extraction request writes the Pinterest URL you submitted to this site's diagnostic logs, which is how failures get debugged when Pinterest changes its format. These logs are held by the hosting provider on a short rolling retention window and are not linked to any visitor identity.</li>
+                <li><strong>Standard request data.</strong> Like any website, requests reach the host with an IP address and browser user-agent attached. This site is hosted on Netlify, whose infrastructure handles that data as part of serving traffic.</li>
+            </ul>
+            <p>If you'd rather a particular link never appear in a log file, the honest answer is not to paste it here.</p>
+
+            <h3>Third parties your browser contacts</h3>
+            <p>Two external services load alongside this page, and both can see your IP address as a consequence:</p>
+            <ul class="legal-list">
+                <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) for the typeface.</li>
+                <li><strong>cdnjs</strong> (<code>cdnjs.cloudflare.com</code>) for the icon set.</li>
+            </ul>
+            <p>Neither is used to identify or profile you, but they're disclosed because your browser genuinely does reach out to them.</p>
+
+            <h3>Clipboard access</h3>
+            <p>The paste button reads your clipboard only at the moment you tap it, and only to fill in the link box. The content stays in your browser and is never sent anywhere unless you then choose to submit it.</p>
+        </section>
+
+        <section class="legal-section glass" id="contact">
+            <h2>Contact</h2>
+            <p>For corrections, bug reports, or takedown requests, get in touch:</p>
+            <p class="contact-line"><i class="fa-solid fa-envelope contact-icon"></i> <strong>[ADD CONTACT EMAIL BEFORE PUBLISHING]</strong></p>
+            <p class="legal-note">Copyright holders: if your work is reachable through this tool and you want it blocked, email the address above and it will be handled promptly. This site stores no media itself, so the fastest permanent fix is usually to change the pin's visibility on Pinterest.</p>
+        </section>
+
+        <section class="legal-section glass" id="disclaimer">
+            <h2>Disclaimer</h2>
+            <p>Hyper Downloader is an independent project. It is <strong>not affiliated with, endorsed by, or connected to Pinterest</strong> in any way. "Pinterest" is a trademark of Pinterest, Inc., used here only to describe what this tool works with.</p>
+            <p>All media reachable through this tool belongs to whoever created it. Downloading someone's video does not give you rights to it. Use this for personal, offline viewing of content you're allowed to save, and respect the copyright of the people who made it.</p>
+            <p>Note also that downloading media from Pinterest may conflict with Pinterest's own terms of service. That's between you and Pinterest, and it's worth knowing before you use a tool like this one. This site is provided as-is, with no guarantee that it works, keeps working, or is appropriate for what you intend to do with it.</p>
+        </section>
+
+        <p class="legal-back"><a href="/"><i class="fa-solid fa-arrow-left"></i> Back to the downloader</a></p>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-bolt logo-icon"></i>
+                    <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
+                </div>
+                <p class="footer-desc">Free web utility to extract and download public Pinterest videos for personal offline use.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="/about.html#disclaimer" class="disclaimer-badge">Disclaimer</a></li>
+                    <li><a href="/about.html#privacy" class="footer-link">Privacy</a></li>
+                    <li><a href="/about.html" class="footer-link">About &amp; Contact</a></li>
+                </ul>
+                <p class="disclaimer-text">This site is not affiliated with Pinterest. All downloaded media belongs to their respective creators. Please respect copyrights.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hyper Downloader. Crafted with passion. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
