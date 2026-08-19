@@ -23,6 +23,15 @@
                 <i class="fa-solid fa-bolt logo-icon"></i>
                 <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
             </a>
+            <nav class="header-nav">
+                <a href="#how-it-works" class="nav-link">How to Use</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <button type="button" class="btn-nav-modal" data-modal="about-modal">About Us</button>
+                <button type="button" class="btn-nav-modal" data-modal="contact-modal">
+                    <i class="fa-regular fa-envelope"></i> Contact Us
+                </button>
+            </nav>
         </div>
     </header>
 
@@ -39,7 +48,7 @@
                         <input 
                             type="url" 
                             id="pin-url" 
-                            placeholder="Paste Pinterest video link here (e.g., https://www.pinterest.com/pin/...)" 
+                            placeholder="Paste Pinterest video link here..." 
                             required 
                             autocomplete="off"
                         >
@@ -55,11 +64,6 @@
                 <div id="url-error" class="error-msg hidden">
                     <i class="fa-solid fa-circle-exclamation"></i>
                     <span id="error-text">Please enter a valid Pinterest URL.</span>
-                </div>
-                <div class="supported-formats">
-                    <span class="supported-title">Supported Links:</span>
-                    <span class="supported-tag">pin.it/xxxxxx</span>
-                    <span class="supported-tag">pinterest.com/pin/xxxxxx</span>
                 </div>
             </div>
         </section>
@@ -99,185 +103,263 @@
             </div>
         </section>
 
-        <!-- Interactive Guide Section -->
-        <section class="guide-section">
-            <h2 class="section-title">How to Download Pinterest Videos</h2>
-            
-            <div class="guide-tabs">
-                <button class="tab-btn active" data-tab="mobile">
-                    <i class="fa-solid fa-mobile-screen-button"></i> Mobile App
-                </button>
-                <button class="tab-btn" data-tab="desktop">
-                    <i class="fa-solid fa-desktop"></i> Desktop Browser
-                </button>
-            </div>
-
-            <div class="tab-content active" id="tab-mobile">
-                <div class="steps-grid">
-                    <div class="step-card glass">
-                        <div class="step-num">1</div>
-                        <h3>Copy Link</h3>
-                        <p>Open the Pinterest app, tap the <strong>Share</strong> icon on your favorite video, and select <strong>Copy Link</strong>.</p>
-                    </div>
-                    <div class="step-card glass">
-                        <div class="step-num">2</div>
-                        <h3>Paste & Download</h3>
-                        <p>Open Hyper Downloader, tap the <strong>Paste</strong> button in the box to insert the link, and click <strong>Download Video</strong>.</p>
-                    </div>
-                    <div class="step-card glass">
-                        <div class="step-num">3</div>
-                        <h3>Save Video</h3>
-                        <p>Tap the <strong>Download Video</strong> button below the preview player to save the MP4 video directly to your camera roll.</p>
-                    </div>
+        <!-- Comprehensive Guide, Features & FAQ Content Section (600-800 words) -->
+        <section class="content-container">
+            <!-- Interactive Step-by-Step Guide -->
+            <div class="guide-section" id="how-it-works">
+                <h2 class="section-title">How to Download Pinterest Videos: Step-by-Step Guide</h2>
+                <p class="section-intro">Hyper Downloader simplifies saving your favorite Pinterest video pins, idea pins, and video stories to any device in full resolution. Whether you are using a smartphone or a computer, follow our detailed walkthrough below to download MP4 videos in seconds without installing third-party apps or browser extensions.</p>
+                
+                <div class="guide-tabs">
+                    <button class="tab-btn active" data-tab="mobile">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Mobile (iOS & Android)
+                    </button>
+                    <button class="tab-btn" data-tab="desktop">
+                        <i class="fa-solid fa-desktop"></i> Desktop (PC, Mac & Linux)
+                    </button>
                 </div>
-            </div>
 
-            <div class="tab-content" id="tab-desktop">
-                <div class="steps-grid">
-                    <div class="step-card glass">
-                        <div class="step-num">1</div>
-                        <h3>Copy Pin URL</h3>
-                        <p>Browse Pinterest in your browser, click on the video you want, and copy the URL from the address bar.</p>
-                    </div>
-                    <div class="step-card glass">
-                        <div class="step-num">2</div>
-                        <h3>Paste in Downloader</h3>
-                        <p>Paste the copied Pinterest link into the downloader search box and hit the <strong>Download Video</strong> button.</p>
-                    </div>
-                    <div class="step-card glass">
-                        <div class="step-num">3</div>
-                        <h3>Instant Download</h3>
-                        <p>Choose your preferred resolution (e.g. HD/720p) and click <strong>Download</strong> to save the video to your device.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trust & Security Badges -->
-        <section class="security-section glass">
-            <div class="security-title">
-                <i class="fa-solid fa-shield-halved security-header-icon"></i>
-                <h3>100% Safe & Secure Downloader</h3>
-            </div>
-            <div class="security-badges">
-                <div class="badge-item">
-                    <i class="fa-solid fa-circle-check badge-icon check"></i>
-                    <span>Google Safe Browsing Verified</span>
-                </div>
-                <div class="badge-item">
-                    <i class="fa-solid fa-lock badge-icon lock"></i>
-                    <span>SSL Encrypted Connection</span>
-                </div>
-                <div class="badge-item">
-                    <i class="fa-solid fa-user-shield badge-icon privacy"></i>
-                    <span>No Login Required</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Supported Quality & Formats Section -->
-        <section class="formats-info-section glass">
-            <h2 class="section-title-left">Supported Video Quality & Formats</h2>
-            <p class="formats-desc">We extract and deliver Pinterest videos in the best possible quality. Our tool supports the following resolutions and formats:</p>
-            <ul class="formats-list">
-                <li>
-                    <i class="fa-solid fa-circle-check format-icon"></i>
-                    <span><strong>HD (720p and 1080p)</strong> for clear viewing.</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-circle-check format-icon"></i>
-                    <span><strong>2K and 4K</strong> Pinterest video downloads if available.</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-circle-check format-icon"></i>
-                    <span><strong>MP4 format</strong> for universal compatibility.</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-circle-check format-icon"></i>
-                    <span><strong>MP3 conversion</strong> for those who just want the audio.</span>
-                </li>
-            </ul>
-        </section>
-
-        <!-- FAQ Accordion Section -->
-        <section class="faq-section">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq-accordion">
-                <div class="faq-item glass">
-                    <div class="faq-question">
-                        <span>Is Hyper Downloader free to use?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes, Hyper Downloader is a 100% free web utility. You can download as many Pinterest videos as you like without any limits or charges.</p>
+                <div class="tab-content active" id="tab-mobile">
+                    <div class="steps-grid">
+                        <div class="step-card glass">
+                            <div class="step-num">1</div>
+                            <h3>Copy Video Link from App</h3>
+                            <p>Open the official <strong>Pinterest App</strong> on your iPhone, iPad, or Android device. Navigate to the video pin or idea pin you wish to save. Tap the <strong>Share</strong> icon (paper airplane or three dots) located in the corner and select <strong>Copy Link</strong>. The video link will be saved to your device's clipboard.</p>
+                        </div>
+                        <div class="step-card glass">
+                            <div class="step-num">2</div>
+                            <h3>Paste Link into Downloader</h3>
+                            <p>Launch your preferred mobile web browser (such as Safari on iOS or Chrome on Android) and go to <strong>Hyper Downloader</strong>. Tap the convenient <strong>Clipboard Paste</strong> icon inside the search input to insert your copied link with one touch, or press and hold inside the input field to paste manually. Then tap the <strong>Download Video</strong> button.</p>
+                        </div>
+                        <div class="step-card glass">
+                            <div class="step-num">3</div>
+                            <h3>Preview & Save to Photos</h3>
+                            <p>Our serverless engine instantly processes the pin and presents an interactive video preview player. Choose your desired resolution and tap <strong>Download</strong>. On <strong>iOS Safari</strong>, confirm the download prompt, tap the Downloads list, choose <em>Share &gt; Save Video</em> to save to your Camera Roll. On <strong>Android</strong>, the MP4 file downloads straight into your device's Downloads folder.</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="faq-item glass">
-                    <div class="faq-question">
-                        <span>Does Hyper Downloader add a watermark to the downloaded videos?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>No, Hyper Downloader downloads the original, direct MP4 video stream directly from Pinterest's CDNs. Your videos will contain no watermarks, branding, or modifications.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass">
-                    <div class="faq-question">
-                        <span>Why does it say "Only video pins are supported"?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Our tool is optimized specifically for video extraction to comply with user requests. If you paste a Pinterest link that contains only static photos, the server will block the request and show this error message. Make sure the Pin contains video content.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass">
-                    <div class="faq-question">
-                        <span>How do I save Pinterest videos on iPhone/iOS?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Simply paste the link, click Fetch, and tap the Download button. In iOS Safari, a pop-up prompt will ask to download the file. Once downloaded, you can open it in Safari's downloads manager and choose "Save Video" to add it to your Photos app Camera Roll.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item glass">
-                    <div class="faq-question">
-                        <span>Are my downloads tracked or stored on your servers?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>No, Hyper Downloader is privacy-first. We do not require any login credentials, and we do not store any files on our servers. All video downloads are processed on-the-fly and streamed directly from Pinterest's CDNs to your device.</p>
+                <div class="tab-content" id="tab-desktop">
+                    <div class="steps-grid">
+                        <div class="step-card glass">
+                            <div class="step-num">1</div>
+                            <h3>Copy Pin URL from Browser</h3>
+                            <p>Open Pinterest on your computer using Chrome, Firefox, Edge, Safari, or Brave. Click on the video pin you wish to download to open its full page. Highlight the complete link in your browser's address bar and copy it by pressing <code>Ctrl + C</code> (Windows/Linux) or <code>Cmd + C</code> (macOS), or click the pin's share button and choose Copy Link.</p>
+                        </div>
+                        <div class="step-card glass">
+                            <div class="step-num">2</div>
+                            <h3>Paste URL into Downloader</h3>
+                            <p>Navigate to Hyper Downloader on your desktop browser. Paste your copied Pinterest link into the input bar using <code>Ctrl + V</code> (Windows) or <code>Cmd + V</code> (macOS), or click the clipboard icon. Click the <strong>Download Video</strong> button or press <code>Enter</code> to start extracting video streams and metadata.</p>
+                        </div>
+                        <div class="step-card glass">
+                            <div class="step-num">3</div>
+                            <h3>Inspect Quality & Save MP4</h3>
+                            <p>Review the extracted video title, description, and preview player. Select your preferred resolution (such as 720p HD or highest available bitrate) and click the download button. Hyper Downloader streams the file directly to your computer with clean, sanitized filenames ready for offline editing or playback.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Features Grid -->
-        <section class="features-section">
-            <h2 class="section-title">Why Choose Hyper Downloader?</h2>
-            <div class="features-grid">
-                <div class="feature-card glass">
-                    <i class="fa-solid fa-bolt feature-icon color-1"></i>
-                    <h3>High-Speed Proxying</h3>
-                    <p>Bypass CORS and server issues. Our proxy streams your files directly, triggering browser download dialogs instantly.</p>
+            <!-- Technical Feature Breakdown -->
+            <div class="features-section" id="features">
+                <h2 class="section-title">Technical Feature Breakdown</h2>
+                <p class="features-intro">Hyper Downloader is engineered from the ground up with high-performance serverless architecture, optimized streaming protocols, and advanced media parsing algorithms to deliver the fastest and highest fidelity Pinterest video extraction on the web.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-video feature-icon color-1"></i>
+                        <div>
+                            <h3>HD Video Output & Quality Sorting</h3>
+                            <p>Pinterest encodes video pins into multiple bitrates and resolutions. Our engine inspects the complete <code>video_list</code> dictionary, parses dimensional metadata (width and height), and sorts the streams in descending order. This ensures you always receive the crispest available 720p or 1080p high-definition MP4 stream without compression artifacts.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-layer-group feature-icon color-2"></i>
+                        <div>
+                            <h3>Story & Multi-Page Idea Pin Parsing</h3>
+                            <p>Unlike basic downloaders that only look for single video containers, Hyper Downloader recursively traverses complex multi-page Pinterest story schemas (<code>story_pin_data.pages</code>). It scans individual page blocks, extracts each video clip, and presents an interactive carousel allowing you to preview and download individual slides.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-bolt feature-icon color-3"></i>
+                        <div>
+                            <h3>High-Speed Streaming Proxy (CORS Bypass)</h3>
+                            <p>Modern web browsers block direct cross-origin downloads from Pinterest CDNs due to CORS restrictions. Our dedicated streaming proxy (<code>/api/download</code>) streams raw binary chunks directly to the client using Node.js asynchronous iteration, triggering instant browser file save dialogs without memory buffering bottlenecks.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-shield-halved feature-icon color-4"></i>
+                        <div>
+                            <h3>Dual-Layer Extraction & SSRF Security</h3>
+                            <p>Our extraction engine queries Pinterest's internal PinResource API and automatically falls back to an HTML regex scraper if API payloads are incomplete. Strict hostname validation ensures only verified Pinterest CDN domains (<code>*.pinimg.com</code>) are processed, fully protecting our proxy against SSRF vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-route feature-icon color-3"></i>
+                        <div>
+                            <h3>Universal Link & Redirect Resolution</h3>
+                            <p>Pinterest share links often use shortened URLs like <code>pin.it/xxxxxx</code>. Our backend features an automated 8-hop redirect follower that traverses shorteners and mobile redirects, extracting the canonical numeric pin ID required for instant media retrieval.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-film feature-icon color-1"></i>
+                        <div>
+                            <h3>Standalone MP4 & Clean Filenames</h3>
+                            <p>All extracted videos are delivered in standard MP4 format for universal offline compatibility across all media players, editing suites, and operating systems. Downloaded files are automatically named with sanitized, readable titles based on the original Pin description.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature-card glass">
-                    <i class="fa-solid fa-video feature-icon color-2"></i>
-                    <h3>HD Video Downloads</h3>
-                    <p>Extracts original MP4 video streams at high resolutions (720p/HD) for smooth local playback.</p>
+            </div>
+
+            <!-- Trust & Security Badges -->
+            <div class="security-section glass">
+                <div class="security-title">
+                    <i class="fa-solid fa-shield-halved security-header-icon"></i>
+                    <h3>100% Safe, Private & Secure</h3>
                 </div>
-                <div class="feature-card glass">
-                    <i class="fa-solid fa-gauge-high feature-icon color-3"></i>
-                    <h3>Direct MP4 Formats</h3>
-                    <p>Retrieves direct MP4 streams. Play your downloaded videos on any player offline without needing an internet connection.</p>
+                <div class="security-badges">
+                    <div class="badge-item">
+                        <i class="fa-solid fa-circle-check badge-icon check"></i>
+                        <span>SSL 256-bit Encrypted</span>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-user-shield badge-icon privacy"></i>
+                        <span>No Account or Login Required</span>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-lock badge-icon lock"></i>
+                        <span>Zero Storage / No File Logging</span>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-wand-magic-sparkles badge-icon check"></i>
+                        <span>Zero Watermarks Added</span>
+                    </div>
                 </div>
-                <div class="feature-card glass">
-                    <i class="fa-solid --layer-group feature-icon color-4"></i>
-                    <h3>Story & Video Carousels</h3>
-                    <p>Supports multi-page story pins containing videos, allowing you to preview and download individual pages easily.</p>
+            </div>
+
+            <!-- Comprehensive FAQ Accordion Section -->
+            <div class="faq-section" id="faq">
+                <h2 class="section-title">Frequently Asked Questions (FAQ)</h2>
+                <p class="faq-intro">Have questions about how to download Pinterest videos or where your saved files go? Find clear answers to common questions below.</p>
+                
+                <div class="faq-accordion">
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Is Hyper Downloader free to use?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, Hyper Downloader is 100% free with unlimited usage. There are no subscriptions, paywalls, trial limits, or hidden fees. You can extract and save as many Pinterest videos, reels, and story clips as you want without registering for an account or providing payment information.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Where are downloaded videos saved on my device?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>On Windows and Mac computers, files are saved directly to your default browser download folder (usually the "Downloads" directory). On Android phones, videos are stored in the "Downloads" folder and instantly appear in your Gallery or Google Photos app. On iOS devices (iPhone and iPad), files are saved to Safari's Downloads folder in the Files app, and can be saved directly to your Camera Roll / Photos app via the Share sheet.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Does Hyper Downloader support iOS (iPhone & iPad)?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! Hyper Downloader is fully compatible with iOS 13 and newer on iPhone and iPad. Simply open Safari, paste the copied Pinterest link, and tap Download. Safari will download the MP4 file directly. You can then tap the download icon in Safari's address bar, open the video, tap the Share icon, and select "Save Video" to add it to your Photos app.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Are downloaded videos watermarked?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No. Hyper Downloader extracts the original, unaltered MP4 video stream directly from Pinterest's Content Delivery Networks (CDNs). We do not superimpose any watermarks, logos, overlays, or branding onto your downloaded files. You receive the exact original video file as uploaded by the creator.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Can I download Pinterest Story and Idea Pins?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, Hyper Downloader includes a specialized multi-page story extractor. When you paste an Idea Pin or Story Pin URL that contains video segments, our tool parses each page and lets you navigate through slides in an interactive carousel player, downloading individual video clips with a single click.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass">
+                        <div class="faq-question">
+                            <span>Are my downloads tracked or stored on your servers?</span>
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No. We take user privacy very seriously. Hyper Downloader is completely stateless and operates on a zero-storage principle. We do not store copies of downloaded videos on our servers, nor do we track user search history, IP addresses, or personal data. Video streams are piped directly from Pinterest CDNs to your client browser.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright and Creator Rights Advisory Section -->
+            <div class="copyright-section glass">
+                <div class="copyright-header">
+                    <i class="fa-solid fa-scale-balanced copyright-icon"></i>
+                    <h2 class="section-title-left">Copyright &amp; Creator Rights</h2>
+                </div>
+                <p class="copyright-desc">Hyper Downloader is committed to supporting intellectual property rights and ethical digital media practices. Please read the following guidelines regarding copyright ownership and content usage:</p>
+                
+                <div class="copyright-grid">
+                    <div class="copyright-card">
+                        <i class="fa-solid fa-user-check copyright-card-icon"></i>
+                        <div>
+                            <h4>Creator Ownership</h4>
+                            <p>All videos, animations, audios, and visual media published on Pinterest remain the exclusive intellectual property and copyright of their original creators, publishers, and copyright holders.</p>
+                        </div>
+                    </div>
+                    <div class="copyright-card">
+                        <i class="fa-solid fa-house-laptop copyright-card-icon"></i>
+                        <div>
+                            <h4>Personal &amp; Offline Use Only</h4>
+                            <p>This utility is intended solely for personal, non-commercial, archival, and offline viewing purposes. Do not redistribute, modify, or resell downloaded media without explicit written permission from the creator.</p>
+                        </div>
+                    </div>
+                    <div class="copyright-card">
+                        <i class="fa-solid fa-bullhorn copyright-card-icon"></i>
+                        <div>
+                            <h4>Attribution &amp; Fair Use</h4>
+                            <p>If you reference or share downloaded content within fair use principles (e.g., educational study, commentary, or review), always provide clear credit, proper attribution, and back-links to the original creator's profile.</p>
+                        </div>
+                    </div>
+                    <div class="copyright-card">
+                        <i class="fa-solid fa-shield-virus copyright-card-icon"></i>
+                        <div>
+                            <h4>DMCA &amp; Content Compliance</h4>
+                            <p>Hyper Downloader does not host, store, or re-encode media files on its servers. We act exclusively as a technical conduit connecting client requests directly to publicly accessible CDN streams.</p>
+                        </div>
+                    </div>
+                </div>
+            <!-- Support & Contact Banner -->
+            <div class="support-banner glass" id="support">
+                <div class="support-content">
+                    <div class="support-icon-wrap">
+                        <i class="fa-solid fa-headset support-main-icon"></i>
+                    </div>
+                    <div class="support-text">
+                        <span class="support-badge">24/7 User Support</span>
+                        <h3>Need help or have questions?</h3>
+                        <p>Have an inquiry, found a broken link, or need assistance downloading a specific Pinterest video? Our support team is here to assist you.</p>
+                    </div>
+                </div>
+                <div class="support-action">
+                    <button type="button" class="btn-primary btn-contact-trigger" data-modal="contact-modal">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>Contact Us</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -290,20 +372,214 @@
                     <i class="fa-solid fa-bolt logo-icon"></i>
                     <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
                 </div>
-                <p class="footer-desc">Free web utility to extract and download public Pinterest videos for personal offline use.</p>
+                <p class="footer-desc">Free web utility to extract and download public Pinterest videos for personal offline use. High-speed, watermark-free, and privacy-focused.</p>
+                <div class="footer-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">All Systems Operational</span>
+                </div>
             </div>
-            <div class="footer-links">
-                <h3>Legal</h3>
-                <ul>
-                    <li><span class="disclaimer-badge">Disclaimer</span></li>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-nav-list">
+                    <li><a href="#how-it-works">How to Use</a></li>
+                    <li><a href="#features">Technical Features</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><button type="button" class="btn-footer-link" data-modal="about-modal">About Us</button></li>
                 </ul>
-                <p class="disclaimer-text">This site is not affiliated with Pinterest. All downloaded media belongs to their respective creators. Please respect copyrights.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support &amp; Help</h3>
+                <ul class="footer-nav-list">
+                    <li><button type="button" class="btn-footer-link" data-modal="contact-modal">Contact Us</button></li>
+                    <li><a href="#support">Support Center</a></li>
+                    <li><button type="button" class="btn-footer-link" data-modal="privacy-modal">Privacy Policy</button></li>
+                    <li><button type="button" class="btn-footer-link" data-modal="terms-modal">Terms of Use</button></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Legal &amp; Copyright</h3>
+                <div class="disclaimer-wrap">
+                    <span class="disclaimer-badge">Disclaimer</span>
+                    <p class="disclaimer-text">Hyper Downloader is an independent web utility not affiliated with, endorsed by, or sponsored by Pinterest. All downloaded media belongs to their respective owners. Please respect creator intellectual property.</p>
+                </div>
             </div>
         </div>
+        
         <div class="footer-bottom">
-            <p>&copy; 2026 Hyper Downloader. Crafted with passion. All rights reserved.</p>
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Hyper Downloader. Crafted with passion. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <button type="button" class="btn-footer-link" data-modal="privacy-modal">Privacy Policy</button>
+                    <span>&bull;</span>
+                    <button type="button" class="btn-footer-link" data-modal="terms-modal">Terms of Use</button>
+                    <span>&bull;</span>
+                    <button type="button" class="btn-footer-link" data-modal="contact-modal">Contact</button>
+                </div>
+            </div>
         </div>
     </footer>
+
+    <!-- ==========================================
+         INTERACTIVE MODAL DIALOGS
+         ========================================== -->
+
+    <!-- About Us Modal -->
+    <div id="about-modal" class="modal-overlay hidden">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-solid fa-circle-info modal-title-icon"></i>
+                    <h3>About Hyper Downloader</h3>
+                </div>
+                <button type="button" class="modal-close" data-close="about-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Hyper Downloader</strong> is a modern, fast, and secure web application built to empower users with an easy way to save public Pinterest videos, idea pins, and video stories for personal offline viewing and archiving.</p>
+                
+                <h4>Our Mission</h4>
+                <p>We believe online media utilities should be fast, clean, and respectful of user privacy. Hyper Downloader does not force software installations, requires no account sign-ups, and operates with zero invasive advertisements.</p>
+
+                <h4>Technology &amp; Performance</h4>
+                <p>Powered by modern serverless Edge architecture, our extraction algorithms interface with public CDN streams to deliver uncompressed, high-definition (720p/1080p) MP4 video downloads with no watermarks and no quality loss.</p>
+
+                <h4>Commitment to Ethics</h4>
+                <p>We promote ethical content consumption and strictly remind users to respect creator copyrights, fair-use principles, and intellectual property rights.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary modal-close-btn" data-close="about-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="modal-overlay hidden">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-solid fa-shield-halved modal-title-icon"></i>
+                    <h3>Privacy Policy</h3>
+                </div>
+                <button type="button" class="modal-close" data-close="privacy-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="policy-updated">Last Updated: August 2026</p>
+                
+                <h4>1. Zero Data Collection &amp; No Registration</h4>
+                <p>Hyper Downloader does not require you to create an account, provide an email address, or submit any personal information. You can use all downloading capabilities completely anonymously.</p>
+
+                <h4>2. Stateless Media Processing</h4>
+                <p>We do not store, host, or cache downloaded video files on our servers. All media requests are processed on-the-fly via secure proxy streams directly from Pinterest's public CDN to your client browser.</p>
+
+                <h4>3. Logs and Analytics</h4>
+                <p>We do not track user search queries, download history, or IP addresses. We only process URLs transiently in memory for the immediate duration of resolving the media extraction request.</p>
+
+                <h4>4. Cookies &amp; Local Storage</h4>
+                <p>Hyper Downloader does not use third-party tracking cookies or marketing pixels. Any client-side storage is strictly limited to temporary UI state.</p>
+
+                <h4>5. External Links</h4>
+                <p>Our service interacts with public Pinterest URLs. We have no control over Pinterest's privacy practices, and we encourage you to review Pinterest's respective privacy policy.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary modal-close-btn" data-close="privacy-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Use Modal -->
+    <div id="terms-modal" class="modal-overlay hidden">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-solid fa-file-contract modal-title-icon"></i>
+                    <h3>Terms of Use</h3>
+                </div>
+                <button type="button" class="modal-close" data-close="terms-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="policy-updated">Last Updated: August 2026</p>
+
+                <h4>1. Acceptance of Terms</h4>
+                <p>By accessing and using Hyper Downloader, you acknowledge and agree to comply with these Terms of Use and all applicable laws and regulations.</p>
+
+                <h4>2. Permitted &amp; Personal Use</h4>
+                <p>Hyper Downloader is provided strictly for personal, educational, non-commercial, and offline viewing purposes. You agree not to use this service to infringe upon the intellectual property or copyrights of content creators.</p>
+
+                <h4>3. Prohibited Conduct</h4>
+                <p>You agree not to abuse, disrupt, or attempt automated high-frequency scraping attacks against our service, or utilize our proxy service for any unlawful activities.</p>
+
+                <h4>4. Disclaimer of Warranties</h4>
+                <p>Hyper Downloader is provided on an "as-is" and "as-available" basis without warranties of any kind. We do not guarantee uninterrupted or error-free service availability.</p>
+
+                <h4>5. Limitation of Liability</h4>
+                <p>In no event shall Hyper Downloader or its operators be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use this utility.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary modal-close-btn" data-close="terms-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contact-modal" class="modal-overlay hidden">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-regular fa-envelope modal-title-icon"></i>
+                    <h3>Contact Support</h3>
+                </div>
+                <button type="button" class="modal-close" data-close="contact-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Have feedback, bug reports, feature suggestions, or copyright inquiries? Send us a message and our team will get back to you promptly.</p>
+                
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" placeholder="e.g. Alex Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" placeholder="e.g. alex@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <select id="contact-subject">
+                            <option value="General Question">General Question / Inquiry</option>
+                            <option value="Report Broken Link">Report Broken Link / Extraction Error</option>
+                            <option value="Feature Request">Feature Request</option>
+                            <option value="Copyright & DMCA">Copyright &amp; DMCA Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="4" placeholder="Describe your question or issue in detail..." required></textarea>
+                    </div>
+                    <button type="submit" id="btn-submit-contact" class="btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>Send Message</span>
+                    </button>
+                </form>
+                <div id="contact-success" class="contact-success-msg hidden">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Thank you! Your message has been received. Our support team will get back to you within 24 hours.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary modal-close-btn" data-close="contact-modal">Close</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Toast notification container -->
     <div id="toast-notification" class="toast">

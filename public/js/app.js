@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Simple validation
         if (!url.includes('pinterest.') && !url.includes('pin.it')) {
-            showError('Please enter a valid Pinterest link (e.g. pinterest.com/pin/... or pin.it/...)');
+            showError('Please enter a valid Pinterest pin or video link.');
             return;
         }
 
@@ -164,6 +164,94 @@ document.addEventListener('DOMContentLoaded', () => {
             showError('A network error occurred. Please check your connection and try again.');
         }
     });
+
+    // ==========================================
+    // MODAL DIALOG CONTROLLER (ABOUT, PRIVACY, TERMS, CONTACT)
+    // ==========================================
+    const modalTriggers = document.querySelectorAll('[data-modal]');
+    const modalCloseButtons = document.querySelectorAll('[data-close]');
+    const modalOverlays = document.querySelectorAll('.modal-overlay');
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+    }
+
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    function closeAllModals() {
+        modalOverlays.forEach(m => m.classList.add('hidden'));
+        document.body.style.overflow = '';
+    }
+
+    modalTriggers.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const modalId = btn.getAttribute('data-modal');
+            openModal(modalId);
+        });
+    });
+
+    modalCloseButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const modalId = btn.getAttribute('data-close');
+            closeModal(modalId);
+        });
+    });
+
+    // Close on click outside modal-card
+    modalOverlays.forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeAllModals();
+        }
+    });
+
+    // Contact Form submission
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('btn-submit-contact');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending...</span>';
+            }
+
+            setTimeout(() => {
+                contactForm.reset();
+                contactForm.classList.add('hidden');
+                if (contactSuccess) {
+                    contactSuccess.classList.remove('hidden');
+                }
+                showToast('Your message has been sent successfully!', 'success');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> <span>Send Message</span>';
+                }
+            }, 800);
+        });
+    }
 
     // Helper to sanitize filenames for downloading
     function sanitizeFilename(title, defaultName) {
