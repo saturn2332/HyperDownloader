@@ -3,6 +3,10 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { Readable } from 'stream';
+import crypto from 'crypto';
+import { eq, and, desc, count } from 'drizzle-orm';
+import { db } from './db/index.js';
+import { activityLog } from './db/schema.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +17,51 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// --- Admin activity logging (persisted in Netlify Database) ---
+async function logActivity(action, details, success = true) {
+    try {
+        await db.insert(activityLog).values({ action, details: String(details ?? ''), success });
+    } catch (e) {
+        console.error('[Admin] Failed to record activity:', e);
+    }
+}
+
+// --- Admin auth: stateless, HMAC-signed session tokens (no server-side session storage needed) ---
+function safeCompare(a, b) {
+    const ah = crypto.createHash('sha256').update(String(a)).digest();
+    const bh = crypto.createHash('sha256').update(String(b)).digest();
+    return crypto.timingSafeEqual(ah, bh);
+}
+
+function createSessionToken(secret) {
+    const expires = Date.now() + 12 * 60 * 60 * 1000; // 12 hours
+    const sig = crypto.createHmac('sha256', secret).update(String(expires)).digest('hex');
+    return Buffer.from(`${expires}.${sig}`).toString('base64url');
+}
+
+function verifySessionToken(token, secret) {
+    try {
+        const [expires, sig] = Buffer.from(token, 'base64url').toString('utf8').split('.');
+        const expected = crypto.createHmac('sha256', secret).update(expires).digest('hex');
+        if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+            return false;
+        }
+        return Number(expires) > Date.now();
+    } catch {
+        return false;
+    }
+}
+
+function adminAuth(req, res, next) {
+    const secret = process.env.ADMIN_SESSION_SECRET;
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    if (secret && token && verifySessionToken(token, secret)) {
+        return next();
+    }
+    return res.status(401).json({ error: 'Unauthorized' });
+}
 
 // Helper to resolve redirects (e.g., pin.it short links)
 async function resolveRedirects(initialUrl) {
@@ -239,6 +288,54 @@ function extractMedia(data) {
 
 const apiRouter = express.Router();
 
+// --- Admin Endpoints ---
+apiRouter.post('/admin/login', (req, res) => {
+    const { username, password } = req.body || {};
+    const adminUser = process.env.ADMIN_USERNAME;
+    const adminPass = process.env.ADMIN_PASSWORD;
+    const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+
+    if (!adminUser || !adminPass || !sessionSecret) {
+        return res.status(500).json({ success: false, error: 'Admin panel is not configured. Set ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET environment variables.' });
+    }
+
+    if (username && password && safeCompare(username, adminUser) && safeCompare(password, adminPass)) {
+        return res.json({ success: true, token: createSessionToken(sessionSecret) });
+    }
+    return res.status(401).json({ success: false, error: 'Invalid credentials' });
+});
+
+apiRouter.get('/admin/stats', adminAuth, async (req, res) => {
+    try {
+        const [[totalExtractions], [successfulExtractions], [failedExtractions], [totalDownloads], recentActivity] = await Promise.all([
+            db.select({ value: count() }).from(activityLog).where(eq(activityLog.action, 'extract')),
+            db.select({ value: count() }).from(activityLog).where(and(eq(activityLog.action, 'extract'), eq(activityLog.success, true))),
+            db.select({ value: count() }).from(activityLog).where(and(eq(activityLog.action, 'extract'), eq(activityLog.success, false))),
+            db.select({ value: count() }).from(activityLog).where(eq(activityLog.action, 'download')),
+            db.select().from(activityLog).orderBy(desc(activityLog.createdAt)).limit(50),
+        ]);
+
+        res.json({
+            success: true,
+            data: {
+                totalExtractions: totalExtractions.value,
+                successfulExtractions: successfulExtractions.value,
+                failedExtractions: failedExtractions.value,
+                totalDownloads: totalDownloads.value,
+                recentActivity: recentActivity.map(a => ({
+                    time: new Date(a.createdAt).toISOString(),
+                    action: a.action,
+                    details: a.details,
+                    success: a.success,
+                })),
+            },
+        });
+    } catch (e) {
+        console.error('[Admin] Failed to load stats:', e);
+        res.status(500).json({ success: false, error: 'Failed to load statistics' });
+    }
+});
+
 // API Endpoint to extract Pinterest Pin details
 apiRouter.get('/extract', async (req, res) => {
     let pinUrl = req.query.url;
@@ -302,12 +399,15 @@ apiRouter.get('/extract', async (req, res) => {
 
         // Verify that video media was actually found
         if (!mediaData.media || mediaData.media.length === 0) {
+            await logActivity('extract', pinUrl, false);
             return res.status(400).json({ success: false, error: 'Only video pins are supported. This Pinterest Pin does not contain any videos.' });
         }
 
+        await logActivity('extract', pinUrl, true);
         return res.json({ success: true, data: mediaData });
     } catch (e) {
         console.error("[Extraction Error]:", e);
+        await logActivity('extract', pinUrl, false);
         let errorMsg = e.message;
         if (errorMsg.includes('Pin not found') || errorMsg.includes('404')) {
             errorMsg = "Pinterest Pin not found. Please check the URL and make sure the Pin is public.";
@@ -341,9 +441,11 @@ apiRouter.get('/download', async (req, res) => {
         });
 
         if (!fetchRes.ok) {
+            await logActivity('download', mediaUrl, false);
             return res.status(fetchRes.status).json({ error: `Failed to fetch media from Pinterest CDN: ${fetchRes.statusText}` });
         }
 
+        await logActivity('download', mediaUrl, true);
         const contentType = fetchRes.headers.get('content-type');
         if (contentType) {
             res.setHeader('Content-Type', contentType);
@@ -396,6 +498,11 @@ apiRouter.get('/download', async (req, res) => {
 
 app.use('/api', apiRouter);
 app.use('/.netlify/functions/api', apiRouter);
+
+// Serve admin frontend
+app.get('/admin', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
 
 // Serve frontend for all other requests
 app.get('*', (req, res) => {

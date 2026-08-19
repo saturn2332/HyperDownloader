@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hyper Downloader</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="ambient-glow"></div>
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="logo">
+            <i class="fa-solid fa-bolt text-red"></i>
+            <span>Hyper<span class="text-red">Admin</span></span>
+        </div>
+        <div class="header-actions">
+            <button id="btn-logout" class="icon-btn" style="display: none;" title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+            <a href="/" class="icon-btn" title="Back to site">
+                <i class="fa-solid fa-house"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container admin-container">
+
+        <!-- Login Section -->
+        <section id="login-section" class="admin-card login-card">
+            <div class="card-header text-center">
+                <div class="logo-icon-large">
+                    <i class="fa-solid fa-shield-halved text-red"></i>
+                </div>
+                <h2>Admin Login</h2>
+                <p>Enter your credentials to access the dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="admin-user" placeholder="Username" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="admin-pass" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <p id="login-error" class="error-msg" style="display: none;">Invalid credentials</p>
+                <button type="submit" class="btn-primary" id="btn-login">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+                </button>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" style="display: none;">
+            <div class="dashboard-header">
+                <h2>Dashboard Overview</h2>
+                <span class="badge success-badge"><i class="fa-solid fa-database"></i> Stats persisted in Netlify Database</span>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue"><i class="fa-solid fa-download"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Downloads</h3>
+                        <p id="stat-downloads">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Extractions</h3>
+                        <p id="stat-extractions">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-info">
+                        <h3>Failed Extractions</h3>
+                        <p id="stat-failed">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="admin-card activity-card">
+                <div class="card-header">
+                    <h3>Recent Activity</h3>
+                    <button id="btn-refresh" class="icon-btn"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+                <div class="table-responsive">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="toast">
+        <i class="toast-icon"></i>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
