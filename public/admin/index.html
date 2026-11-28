@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin · Hyper Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+    <!-- LOGIN -->
+    <section id="login-view" class="login-view hidden">
+        <form id="login-form" class="login-card">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-bolt logo-icon"></i>
+                <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
+            </a>
+            <h1>Admin sign in</h1>
+            <p class="muted">Enter the admin password to manage the site.</p>
+            <label for="login-password" class="field-label">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required autofocus>
+            <p id="login-error" class="form-error hidden" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign in</button>
+        </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="app-view" class="hidden">
+        <header class="topbar">
+            <div class="wrap topbar-inner">
+                <a href="/" class="logo" title="View site">
+                    <i class="fa-solid fa-bolt logo-icon"></i>
+                    <span class="logo-text">Hyper<span class="highlight">Downloader</span></span>
+                    <span class="admin-tag">Admin</span>
+                </a>
+                <nav class="tabs" role="tablist">
+                    <button class="tab active" data-view="overview" role="tab"><i class="fa-solid fa-chart-column"></i> Analytics</button>
+                    <button class="tab" data-view="controls" role="tab"><i class="fa-solid fa-sliders"></i> Site controls</button>
+                    <button class="tab" data-view="blocklist" role="tab"><i class="fa-solid fa-ban"></i> Blocklist</button>
+                </nav>
+                <button id="logout-btn" class="btn btn-ghost"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <div id="status-strip" class="status-strip hidden"></div>
+
+            <!-- ANALYTICS -->
+            <section id="view-overview" class="view">
+                <div class="view-head">
+                    <div>
+                        <h1>Usage analytics</h1>
+                        <p class="muted">Pin lookups and video downloads processed by the site.</p>
+                    </div>
+                    <div class="segmented" id="range-picker" role="group" aria-label="Date range">
+                        <button data-days="7">7 days</button>
+                        <button data-days="30" class="active">30 days</button>
+                        <button data-days="90">90 days</button>
+                    </div>
+                </div>
+
+                <div class="kpis" id="kpis">
+                    <div class="kpi"><span class="kpi-label">Pin lookups</span><span class="kpi-value" data-k="lookups">–</span></div>
+                    <div class="kpi"><span class="kpi-label">Success rate</span><span class="kpi-value" data-k="rate">–</span><span class="kpi-sub" data-k="rate-sub"></span></div>
+                    <div class="kpi"><span class="kpi-label">Videos downloaded</span><span class="kpi-value" data-k="downloads">–</span><span class="kpi-sub" data-k="downloads-sub"></span></div>
+                    <div class="kpi"><span class="kpi-label">Blocked / paused</span><span class="kpi-value" data-k="rejected">–</span><span class="kpi-sub">Blocklist + maintenance</span></div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-head">
+                        <h2>Lookups per day</h2>
+                        <div class="card-tools">
+                            <div class="legend">
+                                <span class="legend-item"><span class="swatch s1"></span>Successful</span>
+                                <span class="legend-item"><span class="swatch s2"></span>Failed or rejected</span>
+                            </div>
+                            <button class="btn btn-ghost btn-sm" id="toggle-table" aria-pressed="false"><i class="fa-solid fa-table"></i> Table</button>
+                        </div>
+                    </div>
+                    <div class="chart" id="chart"></div>
+                    <div class="table-wrap hidden" id="chart-table"></div>
+                    <div class="chart-tooltip hidden" id="chart-tooltip" role="tooltip"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-head"><h2>Most requested pins</h2></div>
+                        <ol class="rank-list" id="top-pins"></ol>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h2>Top errors</h2></div>
+                        <ol class="rank-list" id="top-errors"></ol>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Recent activity</h2>
+                        <button class="btn btn-ghost btn-sm danger-text" id="clear-stats"><i class="fa-solid fa-trash-can"></i> Clear analytics</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Time</th><th>Type</th><th>Result</th><th>Pin / URL</th><th>Details</th></tr></thead>
+                            <tbody id="recent-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SITE CONTROLS -->
+            <section id="view-controls" class="view hidden">
+                <div class="view-head">
+                    <div>
+                        <h1>Site controls</h1>
+                        <p class="muted">Changes go live on the downloader within about 15 seconds.</p>
+                    </div>
+                </div>
+
+                <form class="card control-card" id="maintenance-form">
+                    <div class="control-row">
+                        <div>
+                            <h2>Maintenance mode</h2>
+                            <p class="muted">Pauses all pin lookups and shows visitors a notice instead of the download form.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="maint-enabled"><span class="slider"></span><span class="sr-only">Enable maintenance mode</span></label>
+                    </div>
+                    <label class="field-label" for="maint-message">Message shown to visitors</label>
+                    <textarea id="maint-message" rows="2" maxlength="300"></textarea>
+                    <div class="form-actions"><button class="btn btn-primary" type="submit">Save maintenance settings</button></div>
+                </form>
+
+                <form class="card control-card" id="announcement-form">
+                    <div class="control-row">
+                        <div>
+                            <h2>Announcement banner</h2>
+                            <p class="muted">A banner shown at the top of the downloader page.</p>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="ann-enabled"><span class="slider"></span><span class="sr-only">Show announcement banner</span></label>
+                    </div>
+                    <label class="field-label" for="ann-message">Banner text</label>
+                    <textarea id="ann-message" rows="2" maxlength="300" placeholder="e.g. Story pin downloads are now faster!"></textarea>
+                    <label class="field-label" for="ann-tone">Style</label>
+                    <select id="ann-tone">
+                        <option value="info">Info (blue)</option>
+                        <option value="success">Success (green)</option>
+                        <option value="warning">Warning (amber)</option>
+                    </select>
+                    <div class="banner-preview-label muted">Preview</div>
+                    <div class="banner-preview tone-info" id="ann-preview"><i class="fa-solid fa-bullhorn"></i> <span></span></div>
+                    <div class="form-actions"><button class="btn btn-primary" type="submit">Save banner</button></div>
+                </form>
+            </section>
+
+            <!-- BLOCKLIST -->
+            <section id="view-blocklist" class="view hidden">
+                <div class="view-head">
+                    <div>
+                        <h1>Blocklist</h1>
+                        <p class="muted">Blocked pins can't be looked up or downloaded. Paste a pin link or Pin ID, or a URL fragment such as a profile name.</p>
+                    </div>
+                </div>
+
+                <form class="card block-form" id="block-form">
+                    <div class="block-fields">
+                        <div>
+                            <label class="field-label" for="block-pattern">Pin link, Pin ID, or URL fragment</label>
+                            <input id="block-pattern" type="text" required placeholder="https://www.pinterest.com/pin/123456789/">
+                        </div>
+                        <div>
+                            <label class="field-label" for="block-reason">Reason (optional)</label>
+                            <input id="block-reason" type="text" maxlength="200" placeholder="e.g. Copyright takedown request">
+                        </div>
+                        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Block</button>
+                    </div>
+                </form>
+
+                <div class="card">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Pattern</th><th>Match type</th><th>Reason</th><th>Added</th><th></th></tr></thead>
+                            <tbody id="block-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/admin/admin.js"></script>
+</body>
+</html>

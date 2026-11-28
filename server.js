@@ -3,9 +3,10 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { Readable } from 'stream';
+import { publicRouter, adminRouter, getSettings, findBlocked, logEvent } from './lib/admin.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// import.meta.url is undefined when the function bundler compiles this file to CommonJS
+const __dirname = import.meta.url ? path.dirname(fileURLToPath(import.meta.url)) : process.cwd();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -249,6 +250,16 @@ apiRouter.get('/extract', async (req, res) => {
         return res.status(400).json({ success: false, error: 'Pinterest URL is required' });
     }
 
+    const originalUrl = pinUrl;
+    let pinIdForLog = null;
+
+    // Maintenance mode: reject lookups while the site is paused from the admin dashboard
+    const settings = await getSettings();
+    if (settings.maintenance.enabled) {
+        await logEvent({ kind: 'extract', status: 'maintenance', url: originalUrl });
+        return res.status(503).json({ success: false, maintenance: true, error: settings.maintenance.message });
+    }
+
     try {
         // 1. Follow redirects for shortened links (e.g. pin.it)
         if (pinUrl.includes('pin.it') || pinUrl.includes('shortener')) {
@@ -260,7 +271,17 @@ apiRouter.get('/extract', async (req, res) => {
         const pinId = extractPinId(pinUrl);
         console.log(`[Extracted Pin ID]: ${pinId}`);
         if (!pinId) {
-            return res.status(400).json({ success: false, error: 'Could not extract valid Pin ID from URL. Please ensure it is a valid Pinterest Pin link.' });
+            const msg = 'Could not extract valid Pin ID from URL. Please ensure it is a valid Pinterest Pin link.';
+            await logEvent({ kind: 'extract', status: 'error', url: originalUrl, error: msg });
+            return res.status(400).json({ success: false, error: msg });
+        }
+        pinIdForLog = pinId;
+
+        // Blocklist check (Pin ID or URL fragment)
+        const blocked = await findBlocked({ pinId, urls: [originalUrl, pinUrl] });
+        if (blocked) {
+            await logEvent({ kind: 'extract', status: 'blocked', pinId, url: originalUrl, error: blocked.reason || 'Blocked' });
+            return res.status(403).json({ success: false, error: 'This pin is not available for download on Hyper Downloader.' });
         }
 
         // 3. Fetch data from Pinterest's internal API
@@ -302,9 +323,12 @@ apiRouter.get('/extract', async (req, res) => {
 
         // Verify that video media was actually found
         if (!mediaData.media || mediaData.media.length === 0) {
-            return res.status(400).json({ success: false, error: 'Only video pins are supported. This Pinterest Pin does not contain any videos.' });
+            const msg = 'Only video pins are supported. This Pinterest Pin does not contain any videos.';
+            await logEvent({ kind: 'extract', status: 'error', pinId, url: originalUrl, error: msg });
+            return res.status(400).json({ success: false, error: msg });
         }
 
+        await logEvent({ kind: 'extract', status: 'success', pinId, url: originalUrl });
         return res.json({ success: true, data: mediaData });
     } catch (e) {
         console.error("[Extraction Error]:", e);
@@ -312,6 +336,7 @@ apiRouter.get('/extract', async (req, res) => {
         if (errorMsg.includes('Pin not found') || errorMsg.includes('404')) {
             errorMsg = "Pinterest Pin not found. Please check the URL and make sure the Pin is public.";
         }
+        await logEvent({ kind: 'extract', status: 'error', pinId: pinIdForLog, url: originalUrl, error: errorMsg });
         return res.status(500).json({ success: false, error: errorMsg });
     }
 });
@@ -341,6 +366,7 @@ apiRouter.get('/download', async (req, res) => {
         });
 
         if (!fetchRes.ok) {
+            await logEvent({ kind: 'download', status: 'error', url: mediaUrl, error: `CDN HTTP ${fetchRes.status}` });
             return res.status(fetchRes.status).json({ error: `Failed to fetch media from Pinterest CDN: ${fetchRes.statusText}` });
         }
 
@@ -359,6 +385,8 @@ apiRouter.get('/download', async (req, res) => {
         const safeFilename = filename
             .replace(/[^\x20-\x7E]/g, '') // Keep printable ASCII only
             .replace(/["\\]/g, ''); // Remove quotes and backslashes
+
+        await logEvent({ kind: 'download', status: 'success', url: mediaUrl });
 
         // Set Attachment header to force the browser to trigger a download
         res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
@@ -394,8 +422,16 @@ apiRouter.get('/download', async (req, res) => {
     }
 });
 
-app.use('/api', apiRouter);
-app.use('/.netlify/functions/api', apiRouter);
+for (const base of ['/api', '/.netlify/functions/api']) {
+    app.use(base, publicRouter);
+    app.use(`${base}/admin`, adminRouter);
+    app.use(base, apiRouter);
+}
+
+// Admin dashboard page (local dev; on Netlify it is served statically)
+app.get(['/admin', '/admin/'], (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html'));
+});
 
 // Serve frontend for all other requests
 app.get('*', (req, res) => {
