@@ -6,14 +6,14 @@ import { Readable } from 'stream';
 import { publicRouter, adminRouter, getSettings, findBlocked, logEvent } from './lib/admin.js';
 
 // import.meta.url is undefined when the function bundler compiles this file to CommonJS
-const __dirname = import.meta.url ? path.dirname(fileURLToPath(import.meta.url)) : process.cwd();
+const ROOT_DIR = import.meta.url ? path.dirname(fileURLToPath(import.meta.url)) : process.cwd();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(ROOT_DIR, 'public')));
 
 // Helper to resolve redirects (e.g., pin.it short links)
 async function resolveRedirects(initialUrl) {
@@ -430,12 +430,12 @@ for (const base of ['/api', '/.netlify/functions/api']) {
 
 // Admin dashboard page (local dev; on Netlify it is served statically)
 app.get(['/admin', '/admin/'], (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html'));
+    res.sendFile(path.join(ROOT_DIR, 'public', 'admin', 'index.html'));
 });
 
 // Serve frontend for all other requests
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.sendFile(path.join(ROOT_DIR, 'public', 'index.html'));
 });
 
 if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test' && !process.env.NETLIFY) {
