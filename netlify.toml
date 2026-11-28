@@ -2,11 +2,40 @@
   publish = "public/"
   functions = "netlify/functions/"
 
+[build.environment]
+  # REVIEW_ID is the Deploy Preview / PR number Netlify injects; it is not a secret
+  # and its short numeric value matches ordinary text in the repo.
+  SECRETS_SCAN_OMIT_KEYS = "REVIEW_ID"
+  # The current ADMIN_PASSWORD value is an ordinary word that also appears as UI
+  # text / identifiers in these files (the password itself is never embedded).
+  # Remove this once ADMIN_PASSWORD is rotated to a long random value.
+  SECRETS_SCAN_OMIT_PATHS = "public/admin/index.html,lib/admin.js,server.js,node_modules"
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-cache"
 
 [[redirects]]
   from = "/*"

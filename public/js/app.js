@@ -14,6 +14,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadButtonsContainer = document.getElementById('download-buttons-container');
 
     // ==========================================
+    // SITE STATUS (announcement banner + maintenance mode)
+    // ==========================================
+    function applyMaintenance(message) {
+        const notice = document.getElementById('maintenance-notice');
+        document.getElementById('maintenance-text').textContent = message;
+        notice.classList.remove('hidden');
+        downloadForm.classList.add('is-disabled');
+        pinUrlInput.disabled = true;
+        btnFetch.disabled = true;
+    }
+
+    fetch('/api/status')
+        .then(r => (r.ok ? r.json() : null))
+        .then(status => {
+            if (!status) return;
+            if (status.announcement && status.announcement.enabled) {
+                const bar = document.getElementById('site-announcement');
+                document.getElementById('site-announcement-text').textContent = status.announcement.message;
+                bar.classList.add(`tone-${status.announcement.tone || 'info'}`);
+                bar.classList.remove('hidden');
+            }
+            if (status.maintenance && status.maintenance.enabled) {
+                applyMaintenance(status.maintenance.message);
+            }
+        })
+        .catch(() => {});
+
+    // ==========================================
     // TOAST / SNACKBAR SYSTEM
     // ==========================================
     const toastEl = document.getElementById('toast-notification');
@@ -154,6 +182,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (result.success && result.data) {
                 renderPreview(result.data);
+            } else if (result.maintenance) {
+                applyMaintenance(result.error);
             } else {
                 showError(result.error || 'Failed to extract pin details. Please verify the URL.');
             }

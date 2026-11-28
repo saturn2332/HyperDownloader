@@ -26,6 +26,14 @@
         </div>
     </header>
 
+    <!-- Site announcement (managed from the admin dashboard) -->
+    <div id="site-announcement" class="site-announcement hidden" role="status">
+        <div class="container site-announcement-inner">
+            <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+            <span id="site-announcement-text"></span>
+        </div>
+    </div>
+
     <main class="container">
         <!-- Hero Section & Downloader Form -->
         <section class="hero-section">
@@ -33,6 +41,13 @@
             <p class="hero-subtitle">Convert Pinterest video or story video links to high-quality direct downloads in seconds.</p>
 
             <div class="downloader-card glass">
+                <div id="maintenance-notice" class="maintenance-notice hidden" role="alert">
+                    <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                    <div>
+                        <strong>Temporarily unavailable</strong>
+                        <p id="maintenance-text"></p>
+                    </div>
+                </div>
                 <form id="download-form" class="input-group">
                     <div class="input-wrapper">
                         <i class="fa-solid fa-link input-icon"></i>
