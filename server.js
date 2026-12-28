@@ -222,6 +222,22 @@ function extractMedia(data) {
         }
     }
 
+    // 2b. Pin images (also used as the video thumbnail / cover)
+    if (data.images) {
+        const imgs = Object.entries(data.images)
+            .filter(([, v]) => v && v.url)
+            .map(([key, v]) => ({ quality: key, url: v.url, width: v.width, height: v.height }))
+            .sort((a, b) => (b.width || 0) - (a.width || 0));
+        if (imgs.length > 0) {
+            result.thumbnail = imgs[0];
+            result.images = imgs;
+            if (result.media.length === 0) {
+                result.mediaType = "image";
+                result.media = [{ type: 'image', url: imgs[0].url, width: imgs[0].width, height: imgs[0].height, allFormats: imgs }];
+            }
+        }
+    }
+
     // 3. Process Embedded Video fallback (YouTube, Vimeo, etc.)
     if (result.media.length === 0 && data.embed && data.embed.src) {
         result.mediaType = "video";
@@ -299,9 +315,17 @@ apiRouter.get('/extract', async (req, res) => {
             }
         }
 
-        // Verify that video media was actually found
+        const mode = (req.query.mode || 'any').toLowerCase();
+        if (mode === 'thumbnail') {
+            if (!mediaData.thumbnail) return res.status(400).json({ success: false, error: 'No thumbnail image found for this Pin.' });
+            mediaData.mediaType = 'image';
+            mediaData.media = [{ type: 'image', url: mediaData.thumbnail.url, width: mediaData.thumbnail.width, height: mediaData.thumbnail.height, allFormats: mediaData.images || [mediaData.thumbnail] }];
+        } else if (mode === 'image' && mediaData.images && mediaData.images.length > 0) {
+            mediaData.mediaType = 'image';
+            mediaData.media = [{ type: 'image', url: mediaData.images[0].url, width: mediaData.images[0].width, height: mediaData.images[0].height, allFormats: mediaData.images }];
+        }
         if (!mediaData.media || mediaData.media.length === 0) {
-            return res.status(400).json({ success: false, error: 'Only video pins are supported. This Pinterest Pin does not contain any videos.' });
+            return res.status(400).json({ success: false, error: 'No downloadable media found. Make sure the Pin is public and contains a video or image.' });
         }
 
         return res.json({ success: true, data: mediaData });
