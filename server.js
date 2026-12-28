@@ -4,8 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { Readable } from 'stream';
 
-const serverFilePath = fileURLToPath(import.meta.url);
-const serverDirPath = path.dirname(serverFilePath);
+const serverDirPath = (() => { try { return path.dirname(fileURLToPath(import.meta.url)); } catch { return process.cwd(); } })();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
