@@ -86,7 +86,13 @@ function extractMedia(data) {
         title: data.title || data.grid_title || "",
         description: data.seo_description || data.description || "",
         mediaType: "video", // 'video' or 'carousel'
-        media: [] // array of { type, url, width, height, thumbnail, quality, isHls, isEmbed, providerName }
+        media: [], // array of { type, url, width, height, thumbnail, quality, isHls, isEmbed, providerName }
+        author: data.pinner ? { username: data.pinner.username, fullName: data.pinner.full_name } : null,
+        board: data.board ? { name: data.board.name, url: data.board.url } : null,
+        createdAt: data.created_at || null,
+        saves: data.repin_count ?? null,
+        comments: data.comment_count ?? null,
+        sourceLink: data.link || null
     };
 
     // 1. Process Video
@@ -316,6 +322,12 @@ apiRouter.get('/extract', async (req, res) => {
         }
 
         const mode = (req.query.mode || 'any').toLowerCase();
+        if (mode === 'gif') {
+            const gifs = (mediaData.images || []).filter(i => i.url.toLowerCase().includes('.gif'));
+            if (gifs.length === 0) return res.status(400).json({ success: false, error: 'This Pin does not contain a GIF. Try the Image Downloader for still images.' });
+            mediaData.mediaType = 'image';
+            mediaData.media = [{ type: 'image', url: gifs[0].url, width: gifs[0].width, height: gifs[0].height, allFormats: gifs }];
+        }
         if (mode === 'thumbnail') {
             if (!mediaData.thumbnail) return res.status(400).json({ success: false, error: 'No thumbnail image found for this Pin.' });
             mediaData.mediaType = 'image';
@@ -337,6 +349,24 @@ apiRouter.get('/extract', async (req, res) => {
         }
         return res.status(500).json({ success: false, error: errorMsg });
     }
+});
+
+// Profile picture lookup by username or profile URL
+apiRouter.get('/profile', async (req, res) => {
+    let username = (req.query.username || '').trim().replace(/^@/, '');
+    const m = username.match(/pinterest\.[a-z.]+\/([A-Za-z0-9_]+)/i);
+    if (m) username = m[1];
+    if (!/^[A-Za-z0-9_]{1,40}$/.test(username)) return res.status(400).json({ success: false, error: 'Enter a valid Pinterest username or profile URL.' });
+    try {
+        const r = await fetch(`https://www.pinterest.com/${username}/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' } });
+        if (!r.ok) return res.status(404).json({ success: false, error: 'Profile not found. Check the username.' });
+        const html = await r.text();
+        const avatars = Array.from(new Set(html.match(/https:\/\/i\.pinimg\.com\/280x280[^"\\ ]+\.(?:jpg|png)/g) || []));
+        if (avatars.length === 0) return res.status(404).json({ success: false, error: 'No profile picture found for this account.' });
+        const url = avatars[0];
+        const sizes = ['280x280_RS','280x280','140x140_RS','75x75_RS'].map(sz => ({ quality: sz, url: url.replace(/280x280(_RS)?/, sz), width: parseInt(sz), height: parseInt(sz) }));
+        return res.json({ success: true, data: { id: username, title: '@' + username, description: 'Pinterest profile picture', mediaType: 'image', media: [{ type: 'image', url, width: 280, height: 280, allFormats: sizes }] } });
+    } catch (e) { return res.status(500).json({ success: false, error: 'Could not fetch this profile. Please try again.' }); }
 });
 
 // Proxy endpoint to download Pinterest CDN media directly

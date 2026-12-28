@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinterest GIF Downloader - HyperDownloader</title><meta name="description" content="Download GIFs from public Pinterest pins at original size. Free, no login.">
+<link rel="canonical" href="https://hyperdownloader.net/gif-downloader.html">
+<meta property="og:title" content="Pinterest GIF Downloader - HyperDownloader"><meta property="og:description" content="Download GIFs from public Pinterest pins at original size. Free, no login."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css"></head><body><div class="glow-bg"></div>
+<header><div class="container header-container"><a href="/" class="logo"><i class="fa-solid fa-bolt logo-icon"></i><span class="logo-text">Hyper<span class="highlight">Downloader</span></span></a>
+<nav class="main-nav" aria-label="Main"><a href="/">Video Downloader</a><a href="/gif-downloader.html">Image Downloader</a><a href="/thumbnail-extractor.html">Thumbnail Extractor</a><a href="/guide.html">Guide</a><a href="/privacy.html">Privacy</a></nav></div></header>
+<main class="container"><section class="hero-section"><h1 class="hero-title">Download <span class="gradient-text">GIFs</span> from Pinterest</h1><p class="hero-subtitle">Paste a pin link containing a GIF and save the animated file.</p>
+<div class="downloader-card glass"><form id="tool-form" class="input-group"><div class="input-wrapper"><i class="fa-solid fa-link input-icon"></i>
+<label class="sr-only" for="pin-url">Pinterest pin link</label>
+<input type="url" id="pin-url" placeholder="Paste Pinterest pin link here (e.g., https://www.pinterest.com/pin/...)" required autocomplete="off"></div>
+<button type="submit" id="btn-go" class="btn-primary"><span>Get GIF</span><i class="fa-solid fa-arrow-right btn-icon"></i></button></form>
+<div id="url-error" class="error-msg hidden"><i class="fa-solid fa-circle-exclamation"></i><span id="error-text"></span></div>
+<p class="personal-use-note">For personal use only. Only download media you have the right to save, and respect creators' copyrights.</p></div></section>
+<section id="loading-state" class="loading-container hidden"><div class="spinner"><div class="double-bounce1"></div><div class="double-bounce2"></div></div><p class="loading-text">Fetching pin details...</p></section>
+<section id="preview-section" class="preview-container hidden"><div class="preview-grid">
+<div class="media-preview-box glass"><div id="media-content"></div></div>
+<div class="media-info-box glass"><div class="pin-badge">GIF Pin</div><h2 class="pin-title" id="pin-title"></h2><p class="pin-description" id="pin-description"></p>
+<div class="download-actions"><h3 class="download-section-title">Direct Downloads</h3><div id="download-buttons-container" class="button-stack"></div></div></div>
+</div></section>
+<section class="legal-page glass"><h2>How it works</h2><p>Copy the link to a pin that contains an animated GIF, paste it above, and tap Get GIF. If the pin is a still photo or video, the tool will tell you and point you to the right downloader.</p></section></main>
+<footer><div class="container footer-container"><div class="footer-brand"><div class="logo"><i class="fa-solid fa-bolt logo-icon"></i><span class="logo-text">Hyper<span class="highlight">Downloader</span></span></div>
+<p class="footer-desc">Free tools to download public Pinterest videos and images for personal offline use. Not affiliated with Pinterest.</p></div>
+<div class="footer-links"><h3>Tools & Legal</h3><ul><li><a href="/">Video Downloader</a></li><li><a href="/gif-downloader.html">Image Downloader</a></li><li><a href="/thumbnail-extractor.html">Thumbnail Extractor</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Use</a></li><li><a href="/dmca.html">DMCA / Takedown</a></li><li><a href="/contact.html">Contact</a></li></ul></div></div>
+<div class="footer-bottom"><p>&copy; 2026 HyperDownloader. All rights reserved.</p></div></footer>
+<script>window.TOOL_MODE="gif";window.TOOL_LABEL="GIF";</script>
+<script src="/js/tool.js"></script></body></html>
