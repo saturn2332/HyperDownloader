@@ -421,7 +421,7 @@ app.use('/api', apiRouter);
 app.use('/.netlify/functions/api', apiRouter);
 
 // Serve frontend for all other requests
-app.get('*', (req, res) => {
+app.get('/{*splat}', (req, res) => {
     res.sendFile(path.join(serverDirPath, 'public', 'index.html'));
 });
 
