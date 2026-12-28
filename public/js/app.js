@@ -115,12 +115,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Close all other items
             document.querySelectorAll('.faq-item').forEach(item => {
                 item.classList.remove('active');
+                item.querySelector('.faq-question').setAttribute('aria-expanded','false');
                 item.querySelector('.faq-answer').style.maxHeight = null;
             });
             
             // Toggle current item
             if (!isActive) {
                 faqItem.classList.add('active');
+                q.setAttribute('aria-expanded','true');
                 faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
             }
         });

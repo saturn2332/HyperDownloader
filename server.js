@@ -4,15 +4,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { Readable } from 'stream';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const serverFilePath = fileURLToPath(import.meta.url);
+const serverDirPath = path.dirname(serverFilePath);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(serverDirPath, 'public')));
 
 // Helper to resolve redirects (e.g., pin.it short links)
 async function resolveRedirects(initialUrl) {
@@ -399,7 +399,7 @@ app.use('/.netlify/functions/api', apiRouter);
 
 // Serve frontend for all other requests
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.sendFile(path.join(serverDirPath, 'public', 'index.html'));
 });
 
 if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test' && !process.env.NETLIFY) {
